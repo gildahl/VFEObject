@@ -53,3 +53,155 @@ To ensure that **VFEListener** works _prior_ to implementation of your code, run
 Source Code
 ===========
 The C++ source code for `UnitTesterCPP.exe` (`UnitTesterCPP.cpp`) should be studied as a working example of how to integrate `VFEObject` into a C++ application and use it.
+
+Full API Technical Reference for VFEObject
+==========================================
+### VFEObject API Reference
+
+## Overview
+
+VFEObject shares a two-field map with other processes through the COM Running Object Table (ROT). The host creates the map and registers it. Clients such as AutoHotkey v2 look it up and call into the host, while the host is running.
+
+| Item | Value |
+| --- | --- |
+| Binary | `VFEObject.dll` (64-bit) |
+| Headers | `VFEObject.h`, `VFEMap.h`, `ComSafeWait.h` |
+| CLSID (`CLSID_VFEObject`) | `{28d546ac-bf06-4375-9a59-27c25e009c68}` |
+| Libraries | `ole32`, `oleaut32`, `uuid`; `user32` for the helper and example |
+
+## Requirements
+
+- Initialize COM on the calling thread before registering. If the application has already done so, don’t initialize it again.
+- Register and unregister on the same long-lived thread.
+- On a single-threaded apartment (STA) thread, keep processing messages, or client calls will stall.
+- Run host and clients at the same privilege level.
+
+## Exported functions
+
+Both functions use `__stdcall`, have C linkage and return an `HRESULT`.
+
+### RegisterVFEObject
+
+```cpp
+HRESULT RegisterVFEObject(IDispatch* map);
+```
+
+`map` is a `VFEMap`, an AutoHotkey v2 `Map`, or another `IDispatch` object whose default member returns a value for a key. It must hold a string `romname` and an integer `romstatus`. Keys are case-sensitive. Types are checked only at registration.
+
+The ROT holds a strong reference to the object. A later successful call replaces the previous registration.
+
+| Result | Meaning |
+| --- | --- |
+| `S_OK` | Registered |
+| `E_POINTER` | `map` is null |
+| `DISP_E_TYPEMISMATCH` | A field has the wrong type |
+| `E_OUTOFMEMORY` | A string could not be allocated |
+| Other failure | Returned by the map (for example, a missing key) or by `RegisterActiveObject` |
+
+### UnregisterVFEObject
+
+```cpp
+HRESULT UnregisterVFEObject(void);
+```
+
+Removes the registration made by the DLL. Call it before unloading the DLL or calling `CoUninitialize`.
+
+| Result | Meaning |
+| --- | --- |
+| `S_OK` | Unregistered |
+| `S_FALSE` | Nothing was registered |
+| Other failure | Returned by `RevokeActiveObject` |
+
+## VFEMap class
+
+`VFEMap` is a header-only `IDispatch` implementation for C++ hosts. It is compiled into your program and is not exported by the DLL.
+
+| Member | Description |
+| --- | --- |
+| `static VFEMap* Create(const wchar_t* romname, long romstatus)` | Returns a new object with a reference count of 1. A null name becomes an empty string. |
+| `void SetRom(const wchar_t* romname, long romstatus)` | Changes both values in one step and increments the version. |
+| `AddRef()`, `Release()` | Standard COM reference counting. Call `Release` when done; never `delete` the object. |
+
+`SetRom` and `Create` can throw `std::bad_alloc`.
+
+### Status constants
+
+| Constant | Value |
+| --- | --- |
+| `RomStatuses::UNKNOWN` | -1 |
+| `RomStatuses::OFF` | 0 |
+| `RomStatuses::ON` | 1 |
+
+These are conventions. `VFEMap` does not restrict `romstatus` to them.
+
+## Client interface
+
+| AutoHotkey syntax | Access | Description |
+| --- | --- | --- |
+| `vfe["romname"]` | Read, write | ROM name |
+| `vfe["romstatus"]` | Read, write | ROM status |
+| `vfe.Has(key)` | Method | 1 if the key exists, otherwise 0 |
+| `vfe.Count` | Read | Always 2 |
+| `vfe.Version` | Read | Starts at 0 and increases on every change |
+
+Reading or writing any other key fails with `DISP_E_UNKNOWNNAME`.
+
+`Version` belongs to `VFEMap`. An AutoHotkey host must add its own `Version` property to its `Map` and increment it on each change.
+
+### Reading a matching pair
+
+The two values are read in separate calls, so check that nothing changed in between:
+
+```autohotkey
+vfe := ComObjActive("{28d546ac-bf06-4375-9a59-27c25e009c68}")
+Loop {
+    before := vfe.Version
+    name := vfe["romname"]
+    status := vfe["romstatus"]
+} until (vfe.Version = before)
+```
+
+Calls fail once the host exits. Catch the error, drop the reference and look the object up again.
+
+## Helper: ComSafeWait
+
+```cpp
+bool ComSafeWait(DWORD durationMs);
+```
+
+Waits while processing window and COM messages, for hosts with no message loop of their own. Returns `false` if `WM_QUIT` arrives, after posting it again for the caller. It is defined in `ComSafeWait.h`.
+
+## C++ example
+
+```cpp
+#include <windows.h>
+#include "VFEObject.h"
+#include "VFEMap.h"
+#include "ComSafeWait.h"
+
+int main()
+{
+    if (FAILED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) return 1;
+
+    HMODULE dll = LoadLibraryW(L"VFEObject.dll");
+    if (dll) {
+        auto reg = reinterpret_cast<decltype(&RegisterVFEObject)>(
+            GetProcAddress(dll, "RegisterVFEObject"));
+        auto unreg = reinterpret_cast<decltype(&UnregisterVFEObject)>(
+            GetProcAddress(dll, "UnregisterVFEObject"));
+
+        if (reg && unreg) {
+            VFEMap* map = VFEMap::Create(L"galaga", RomStatuses::ON);
+            if (SUCCEEDED(reg(map))) {
+                ComSafeWait(30000);   // clients can connect for 30 seconds
+                unreg();
+            }
+            map->Release();
+        }
+        FreeLibrary(dll);
+    }
+    CoUninitialize();
+    return 0;
+}
+```
+
