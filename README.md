@@ -20,6 +20,8 @@ The VFEMap object is a simple map consisting of two properties called `romname` 
 Operational Flow
 ================
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" />
+
+Note that there are no sessions or handshaking between the host application and the target. Messages sent by the host application may be sent at will whether the target is known to be present or not.
    
 Testing
 =======
