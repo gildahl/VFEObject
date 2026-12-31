@@ -22,7 +22,7 @@ WHERE:
 Operational Flow
 ================
 To utilize **VFEObject**, the hosting application must, at the time of initialization:
-1. Call `CoInitializeEx()` to initialize a COM thread for the application. Note that this may not be necessary if the application already owns an initialized COM thread. See comments in the UnitTestCPP.cpp example code.
+1. Call `CoInitializeEx()` to initialize a COM thread for the application. Note that this may not be necessary if the application already owns an initialized COM thread. See comments in the `UnitTestCPP.cpp` example code and API documentation below.
 2. Load `VFEObject.dll`.
 3. Use `VFEMap::Create()` to create a new `VFEMap` and initialize it to `romname = ""` and `romstatus = -1`.
 4. Use `RegisterVFEObject(map)` to register the map object, allowing **arcadeVFE** (or the test listener, **VFEListener**) to see it.
