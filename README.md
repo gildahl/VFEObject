@@ -119,10 +119,10 @@ Removes the registration made by the DLL. Call it before unloading the DLL or ca
 | Member | Description |
 | --- | --- |
 | `static VFEMap* Create(const wchar_t* romname, long romstatus)` | Returns a new object with a reference count of 1. A null name becomes an empty string. |
-| `void SetRom(const wchar_t* romname, long romstatus)` | Changes both values in one step and increments the version. |
+| `void PublishRomStatus(const wchar_t* romname, long romstatus)` | Changes both values in one step and increments the version. |
 | `AddRef()`, `Release()` | Standard COM reference counting. Call `Release` when done; never `delete` the object. |
 
-`SetRom` and `Create` can throw `std::bad_alloc`.
+`PublishRomStatus` and `Create` can throw `std::bad_alloc`.
 
 ### Status constants
 
