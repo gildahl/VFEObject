@@ -3,7 +3,7 @@
 
 Description
 ===========
-The **VFEObject** project implements a small COM object called **VFEMap** in a DLL (`VFEObject.dll`). This library may be used by an emulator application to publish asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 application, informing it of when games are started and stopped.
+The **VFEObject** project implements a small COM object called **VFEMap** in a DLL (`VFEObject.dll`). This library may be used by an emulator application to publish asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 front-end application, informing it of when games are started and stopped.
 
 Releases
 ========
