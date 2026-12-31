@@ -3,31 +3,43 @@
 
 Description
 ===========
-The **VFEObject** project implements a small COM object called **VFEMap** as a DLL (`VFEObject.dll`) that can be used by an emulator application to send asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), informing it of when games are started and stopped.
+The **VFEObject** project implements a small COM object called **VFEMap** in a DLL (`VFEObject.dll`) that can be used by an emulator application to publish asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), informing it of when games are started and stopped.
 
 Source code and working examples are provided in both C++ and AHK2.
 
 VFEMap
 ======
-The VFEMap object is a simple map consisting of two properties called `romname` (a string) and `romstatus` (an integer). 
+**VFEMap** is a simple map object consisting of two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated anytime the emulator application starts or stops a game.
 
+CALL:
+* `map->PublishRomStatus(romname, romstatus);`
+
+WHERE:
 * `romname` is the name of the game rom whose status is being reported (please set to "" on initialization).
-* `romstatus` is the present status of the game identified by `romname`. This status should be updated anytime the game is started or stopped. It may have one of the following integer values:
+* `romstatus` is the new status of a game identified by `romname`. This status should be updated anytime a game is started or stopped. It may have one of the following integer values:
   * `-1` : **UNKNOWN** - set on initialization (i.e. when `romname` is set to "").
   * `0` : **OFF** - set when a game identified by `romname` has been turned off.
   * `1` : **ON** - set when a game identified by `romname` has been turned on.
 
 Operational Flow
 ================
+To utilize **VFEObject**, the application must, at the time of initialization:
+1. Call `CoInitializeEx()` to initialize a COM thread for the application.
+2. Load `VFEObject.dll`.
+3. Use `VFEMap::Create()` to create a new `VFEMap` and initialize it to `romname = ""` and `romstatus = -1`.
+4. Use `RegisterVFEObject(map)` to register the map object, allowing **arcadeVFE** to see it.
+
+Once this is done, all the application needs to do is to use PublishRomStatus(romname, romstatus) whenever a game is started or stopped.
+
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" />
 
-Note that there are no sessions or handshaking between the host application and the target. Messages sent by the host application may be sent at will whether the target is known to be present or not.
+Note that there are no sessions or handshaking between the host application and the target. Messages sent by the host application may be sent at will whether the target is known to be present or not; and will not trigger side effects or errors if the target is not present.
    
-Testing
-=======
-To test, download the release package and run `VFEListener.exe` (making sure VFEObject.dll is in the same folder). This application will run in the tray and will proxy for arcadeVFE while you are testing. When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated. To close `VFEListener`, right-click on its icon and select `Exit`.
+Implementation and Testing
+==========================
+To prepare for implementation, download the release package and run `VFEListener.exe` (making sure VFEObject.dll is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (**arcadeVFE** is NOT needed for implementation or testing). When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated. To close `VFEListener`, right-click on its icon and select `Exit`.
 
-To ensure that `VFEListener` works prior to the implementation of your code, run either `example.exe` or `VFESender.exe` while `VFEListener` is running to execute a short set of unit tests of the application.  You should hear:
+To ensure that `VFEListener` works prior to the implementation of your code, run `UnitTesterCPP.exe` while `VFEListener` is running to execute a short set of unit tests of the application.  You should hear:
 
 * **"Sender object not active. Waiting."** (on startup of VFEListener, with no other applications running)
 * **"Sender object active. Listening."** (the first time example.exe or VFESender.exe start)
@@ -39,4 +51,4 @@ To ensure that `VFEListener` works prior to the implementation of your code, run
 
 Source Code
 ===========
-The C++ source code for `example.exe` (example.cpp) or the AHK2 source code for `VFESender.exe` (VFESender.ahk2) may be studied as working examples.
+The C++ source code for `UnitTesterCPP.exe` (UnitTesterCPP.cpp) may be studied as a working example of how to integrate VFEObject into an application.
