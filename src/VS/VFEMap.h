@@ -1,6 +1,8 @@
 // VFEMap.h - a C++ object that behaves like an AHK v2 Map with the keys
 // "romname" and "romstatus": map["key"], map.Has("key"), map.Count.
 // Keys are case-sensitive, as in AHK.
+// map.Version goes up on every change. To read a matching pair: read Version,
+// read both values, read Version again, and retry if it changed.
 #pragma once
 #include <windows.h>
 #include <oleauto.h>
@@ -21,17 +23,14 @@ public:
         return new VFEMap(romname, romstatus);
     }
 
-    void SetRomName(const wchar_t* romname)
+    // Changes both values in one step.
+    void PublishRomStatus(const wchar_t* romname, long romstatus)
     {
+        std::wstring newName = romname ? romname : L"";   // allocate outside the lock
         AcquireSRWLockExclusive(&lock_);
-        name_ = romname ? romname : L"";
-        ReleaseSRWLockExclusive(&lock_);
-    }
-
-    void SetRomStatus(long romstatus)
-    {
-        AcquireSRWLockExclusive(&lock_);
+        name_.swap(newName);
         status_ = romstatus;
+        ++version_;
         ReleaseSRWLockExclusive(&lock_);
     }
 
@@ -62,10 +61,10 @@ public:
         for (UINT i = 0; i < count; ++i) ids[i] = DISPID_UNKNOWN;
         if (count != 1) return DISP_E_UNKNOWNNAME;
 
-        //if      (!lstrcmpiW(names[0], L"__Item"))  ids[0] = DISPID_VALUE;
         if      (!lstrcmpiW(names[0], L"Item"))  ids[0] = DISPID_VALUE;
         else if (!lstrcmpiW(names[0], L"Has"))   ids[0] = kHas;
         else if (!lstrcmpiW(names[0], L"Count")) ids[0] = kCount;
+        else if (!lstrcmpiW(names[0], L"Version")) ids[0] = kVersion;
         else return DISP_E_UNKNOWNNAME;
         return S_OK;
     }
@@ -79,6 +78,16 @@ public:
             if (result) { result->vt = VT_I4; result->lVal = 2; }
             return S_OK;
         }
+        if (id == kVersion) {
+            if (p->cArgs != 0) return DISP_E_BADPARAMCOUNT;
+            if (result) {
+                AcquireSRWLockShared(&lock_);
+                result->vt = VT_I4;
+                result->lVal = version_;
+                ReleaseSRWLockShared(&lock_);
+            }
+            return S_OK;
+        }
         if (id != kHas && id != DISPID_VALUE) return DISP_E_MEMBERNOTFOUND;
 
         const bool put = (flags & (DISPATCH_PROPERTYPUT | DISPATCH_PROPERTYPUTREF)) != 0;
@@ -88,8 +97,9 @@ public:
         VARIANT key; VariantInit(&key);
         HRESULT hr = VariantChangeType(&key, &p->rgvarg[p->cArgs - 1], 0, VT_BSTR);
         if (FAILED(hr)) return hr;
-        const bool isName   = wcscmp(key.bstrVal, L"romname") == 0;
-        const bool isStatus = wcscmp(key.bstrVal, L"romstatus") == 0;
+        const wchar_t* k = key.bstrVal ? key.bstrVal : L"";   // an empty BSTR may be null
+        const bool isName   = wcscmp(k, L"romname") == 0;
+        const bool isStatus = wcscmp(k, L"romstatus") == 0;
         VariantClear(&key);
 
         if (id == kHas) {
@@ -105,6 +115,7 @@ public:
             AcquireSRWLockExclusive(&lock_);
             if (isName) name_.assign(v.bstrVal, SysStringLen(v.bstrVal));
             else        status_ = v.lVal;
+            ++version_;
             ReleaseSRWLockExclusive(&lock_);
             VariantClear(&v);
         } else if (result) {
@@ -122,12 +133,13 @@ public:
     }
 
 private:
-    enum : DISPID { kHas = 1, kCount = 2 };
-    VFEMap(const wchar_t* n, long s) : name_(n), status_(s) {}
+    enum : DISPID { kHas = 1, kCount = 2, kVersion = 3 };
+    VFEMap(const wchar_t* n, long s) : name_(n ? n : L""), status_(s) {}
     ~VFEMap() = default;
 
     LONG refs_ = 1;
     SRWLOCK lock_ = SRWLOCK_INIT;
     std::wstring name_;
     long status_;
+    long version_ = 0;
 };
