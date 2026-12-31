@@ -11,7 +11,7 @@ Despite the copious amount of detail below, you may only need to do the followin
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases).
 2. Run `VFEListener.exe` (it runs in the tray...right-click on it and select Exit to close when you're done with it).
 3. Run `UnitTesterCPP.exe`. Make sure the volume on your computer is not muted. If you hear it talk, you're ready to go.
-4. Grab the VS C++ project files in /  (`UnitTesterCPP.cpp`)
+4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study `UnitTesterCPP.cpp` to see how it works. If you need more information, see the remaining documentation below.
 
 Releases
 ========
