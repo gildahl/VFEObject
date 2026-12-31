@@ -1,0 +1,1 @@
+"C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" /base "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" /in "E:\Development\Projects\VFEObject\src\AHK2\UnitTesterAHK.ahk2" /out "E:\Development\Projects\VFEObject\src\AHK2\UnitTesterAHK.exe"

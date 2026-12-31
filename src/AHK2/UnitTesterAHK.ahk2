@@ -1,0 +1,42 @@
+#Requires AutoHotkey v2.0 64-bit
+
+global UNKNOWN := -1
+global OFF := 0
+global ON := 1
+
+oATCStatus := Map("romname", "", "romstatus", UNKNOWN)
+oATCStatus.Version := 0    ; the listener reads this
+
+dllPath := A_ScriptDir "\VFEObject.dll"
+if !DllCall("LoadLibrary", "Str", dllPath, "Ptr")
+    throw OSError(A_LastError, -1, dllPath)
+
+hr := DllCall("VFEObject\RegisterVFEObject", "Ptr", ObjPtr(oATCStatus), "Int")
+if (hr < 0) {
+    MsgBox Format("RegisterVFEObject failed: 0x{:08X}", hr & 0xFFFFFFFF)
+    ExitApp
+}
+
+; Set this up right away, so that exiting at any point unregisters
+OnExit((*) => (DllCall("VFEObject\UnregisterVFEObject", "Int"), 0))
+
+Sleep 8000
+PublishRomStatus("galaga", ON)
+Sleep 5000
+PublishRomStatus("galaga", OFF)
+Sleep 5000
+PublishRomStatus("defender", ON)
+Sleep 5000
+PublishRomStatus("defender", OFF)
+Sleep 5000
+ExitApp
+
+; Changes both values without letting a client read in between
+PublishRomStatus(romname, romstatus)
+{
+    Critical
+    oATCStatus["romname"] := romname
+    oATCStatus["romstatus"] := romstatus
+    oATCStatus.Version += 1
+    Critical "Off"    ; otherwise reads stall during the next Sleep
+}
