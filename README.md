@@ -38,7 +38,7 @@ Once this is done, all the application needs to do is to use `PublishRomStatus(r
    
 Implementation and Testing
 ==========================
-To prepare for implementation, download the release package and run `VFEListener.exe` (making sure `VFEObject.dll` is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (_**arcadeVFE** is NOT needed for implementation or testing_). When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated. To close VFEListener, right-click on its icon and select `Exit`.
+To prepare for implementation into an application, download the release package and run `VFEListener.exe` (making sure `VFEObject.dll` is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (_**arcadeVFE** is NOT needed for implementation or testing_). When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated. To close VFEListener, right-click on its icon and select `Exit`.
 
 To ensure that **VFEListener** works prior to implementation of your code, run `UnitTesterCPP.exe` while VFEListener is running to execute a short series of test messages to the application.  You should hear:
 
