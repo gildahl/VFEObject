@@ -7,7 +7,7 @@ The **VFEObject** project implements a small COM object called **VFEMap** inside
 
 TLDR
 ====
-Despite the probably excessive amount of detail below, you may only need to do the following:
+Despite the probably excessive amounts of detail below, you may only need to do the following:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases).
 2. Run `VFEListener.exe` (it runs in the tray...right-click on it and select Exit to close when you're done with it).
 3. Run `UnitTesterCPP.exe`. Make sure the volume on your computer is not muted. If you hear it talk, you're ready to go.
