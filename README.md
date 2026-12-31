@@ -43,7 +43,7 @@ To prepare for implementation, download the release package and run `VFEListener
 To ensure that **VFEListener** works prior to implementation of your code, run `UnitTesterCPP.exe` while VFEListener is running to execute a short series of test messages to the application.  You should hear:
 
 * **"Sender object not active. Waiting."** (on startup of VFEListener, with no other applications running)
-* **"Sender object active. Listening."** (the first time `UnitTestCPP.exe` _or your application_ starts)
+* **"Sender object active. Listening."** (the first time `UnitTestCPP.exe` starts)
 * **"initialization"**
 * **"galaga, on"** (unit test 1)
 * **"galaga, off"** (unit test 2)
