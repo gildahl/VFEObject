@@ -15,7 +15,7 @@ The binaries provided in [Releases](https://github.com/gildahl/VFEObject/release
 
 VFEMap - Use Case
 ================
-**VFEMap** is a simple map object consisting of two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated anytime the emulator application starts or stops a game.
+**VFEMap** is a simple map object consisting of two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated anytime the emulator application using `VFEObject` starts or stops a game.
 
 TO UPDATE, CALL:
 * `map->PublishRomStatus(romname, romstatus);`
