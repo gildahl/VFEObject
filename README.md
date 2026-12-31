@@ -58,7 +58,6 @@ To ensure that **VFEListener** works _prior_ to implementation of your code, run
 
 Full API Technical Reference for VFEObject
 ==========================================
-### VFEObject API Reference
 
 ## Overview
 
