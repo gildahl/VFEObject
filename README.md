@@ -52,4 +52,4 @@ To ensure that **VFEListener** works _prior_ to implementation of your code, run
 
 Source Code
 ===========
-The C++ source code for `UnitTesterCPP.exe` (`UnitTesterCPP.cpp`) should be studied as a working example of how to integrate `VFEObject` into an application and use it.
+The C++ source code for `UnitTesterCPP.exe` (`UnitTesterCPP.cpp`) should be studied as a working example of how to integrate `VFEObject` into a C++ application and use it.
