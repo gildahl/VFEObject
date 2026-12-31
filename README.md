@@ -5,6 +5,14 @@ Description
 ===========
 The **VFEObject** project implements a small COM object called **VFEMap** in a DLL (`VFEObject.dll`). This library may be used by an emulator application to publish asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 front-end application, informing it of when games are started and stopped.
 
+TLDR
+====
+Despite the copious amount of detail below, you may only need to do the following:
+1. Download the [release package](https://github.com/gildahl/VFEObject/releases).
+2. Run `VFEListener.exe` (it runs in the tray...right-click on it and select Exit to close when you're done with it).
+3. Run `UnitTesterCPP.exe`. Make sure the volume on your computer is not muted. If you hear it talk, you're ready to go.
+4. Grab the VS C++ project files in /  (`UnitTesterCPP.cpp`)
+
 Releases
 ========
 The binaries provided in [Releases](https://github.com/gildahl/VFEObject/releases) include:
