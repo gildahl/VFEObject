@@ -10,8 +10,8 @@ Releases
 The binaries provided in [Releases](https://github.com/gildahl/VFEObject/releases) include:
 * `VFEObject.dll`: The dll library hosting the `VFEMap` object.
 * `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** when testing applications integrating `VFEObject.dll`
-* `UnitTestCPP.exe`: A C++ coded set of unit tests whose source code can be examined to learn how to implement `VFEObject` in a C++ application.
-* `UnitTestAHK.exe`: An AHK coded set of unit tests whose source code can be examined to learn how to implement `VFEObject` in an AHK application. 
+* `UnitTestCPP.exe`: A C++ coded set of unit tests that can be sent to the listener, whose source code can be examined to learn how to implement `VFEObject` in a C++ application.
+* `UnitTestAHK.exe`: An AHK coded set of unit tests that can be sent to the listener, whose source code can be examined to learn how to implement `VFEObject` in an AHK application. 
 
 VFEMap - Use Case
 ================
