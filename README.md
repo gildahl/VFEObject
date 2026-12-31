@@ -12,10 +12,10 @@ VFEMap
 The VFEMap object is a simple map consisting of two properties called `romname` (a string) and `romstatus` (an integer). 
 
 * `romname` is the name of the game rom whose status is being reported (please set to "" on initialization).
-* `romstatus` is the status of the game rom. This status may have one of the following integer values:
-  * `-1` : **UNKNOWN** - set on initialization (i.e. whenever `romname` is set to "").
-  * `0` : **OFF** - set when the game identified by `romname` has been turned off.
-  * `1` : **ON** - set when the game identified by `romname` has been turned on.
+* `romstatus` is the present status of the game identified by `romname`. This status should be updated anytime the game is started or stopped. It may have one of the following integer values:
+  * `-1` : **UNKNOWN** - set on initialization (i.e. when `romname` is set to "").
+  * `0` : **OFF** - set when a game identified by `romname` has been turned off.
+  * `1` : **ON** - set when a game identified by `romname` has been turned on.
 
 Operation
 =========
