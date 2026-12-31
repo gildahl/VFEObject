@@ -27,7 +27,7 @@ To test, download the release package and run `VFEListener.exe` (making sure VFE
 
 To ensure that `VFEListener` works prior to the implementation of your code, run either `example.exe` or `VFESender.exe` while `VFEListener` is running to execute a short set of unit tests of the application.  You should hear:
 
-* "Sender object not active. Waiting." (on startup, with no other applications running)
+* "Sender object not active. Waiting." (on startup of VFEListener, with no other applications running)
 * "Sender object active. Listening." (when example.exe or VFESender.exe first initializes)
 * "initialization"
 * "galaga, on" (unit test 1)
