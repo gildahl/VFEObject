@@ -5,7 +5,7 @@ Description
 ===========
 The **VFEObject** project implements a small COM object called **VFEMap** as a DLL (`VFEObject.dll`) that can be used by an emulator application to send asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), informing it of when games are started and stopped.
 
-Source code and working examples are provided in both C++ and ahk2.
+Source code and working examples are provided in both C++ and AHK2.
 
 VFEMap
 ======
