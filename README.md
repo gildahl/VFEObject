@@ -11,11 +11,11 @@ VFEMap
 ======
 The VFEMap object is a simple map consisting of two properties called `romname` (a string) and `romstatus` (an integer). 
 
-* `VFEMap["romname"]` is the name of the game rom whose status is being reported.
-* `VFEMap["romstatus"]` is the status of the game rom. This status may have one of the following integer values:
-  * `-1` : UNKNOWN - no game is currently in scope, such as at initialization. VFEMap["romname"] must be empty.
-  * `0' : OFF - the game identified by VFEMap["romname"] has been turned off.
-  * '1' : ON - the game identified by VFEMap["romname"] has been turned on.
+* `romname` is the name of the game rom whose status is being reported.
+* `romstatus` is the status of the game rom. This status may have one of the following integer values:
+  * `-1` : **UNKNOWN** - no game is currently in scope, such as at initialization. VFEMap["romname"] must be empty.
+  * `0` : **OFF** - the game identified by VFEMap["romname"] has been turned off.
+  * `1` : **ON** - the game identified by VFEMap["romname"] has been turned on.
 
 Usage
 =====
