@@ -23,9 +23,9 @@ Operational Flow
    
 Testing
 =======
-To test, download the release package and run `VFEListener.exe`. This application will run in the tray and will proxy for arcadeVFE while you are testing. When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated.
+To test, download the release package and run `VFEListener.exe`. This application will run in the tray and will proxy for arcadeVFE while you are testing. When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated. To close `VFEListener`, right-click on its icon and select `Exit`.
 
-To ensure that `VFEListener` is working prior to the implementation of your code, run either `example.exe` or `VFESender.exe` while `VFEListener` is running to execute a short unit test of the application.  You should hear:
+To ensure that `VFEListener` works prior to the implementation of your code, run either `example.exe` or `VFESender.exe` while `VFEListener` is running to execute a short set of unit tests of the application.  You should hear:
 
 "galaga, on"
 "galaga, off"
