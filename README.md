@@ -17,8 +17,8 @@ The VFEMap object is a simple map consisting of two properties called `romname` 
   * `0` : **OFF** - set when a game identified by `romname` has been turned off.
   * `1` : **ON** - set when a game identified by `romname` has been turned on.
 
-Operation
-=========
+Operation Flow
+==============
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" />
    
 Testing
