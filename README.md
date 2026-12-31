@@ -23,16 +23,15 @@ Operation
    
 Testing
 =======
+To test, download the release package and run `VFEListener.exe`. This application will run in the tray and will proxy for arcadeVFE while you are testing. When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated.
 
+To ensure that `VFEListener` is working prior to the implementation of your code, run either `example.exe` or `VFESender.exe` while `VFEListener` is running to execute a short unit test of the application.  You should hear:
 
-Usage
-=====
-At startup
-1. CoInitializeEX 
-2. Register
+"galaga, on"
+"galaga, off"
+"defender, on"
+"defender, off"
 
-Contents
-========
-This repository consists of distributable DLL library and a three test executables, along with the source code.
-1. VFEObject.dll : The main dll
-2. example.exe 
+Source Code
+===========
+The C++ source code for `example.exe` (example.cpp) and the AHK2 source code for `VFESender.exe` (VFESender.ahk2) may be studied as working examples.
