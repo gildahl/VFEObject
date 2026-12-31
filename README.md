@@ -37,4 +37,4 @@ To ensure that `VFEListener` works prior to the implementation of your code, run
 
 Source Code
 ===========
-The C++ source code for `example.exe` (example.cpp) and the AHK2 source code for `VFESender.exe` (VFESender.ahk2) may be studied as working examples.
+The C++ source code for `example.exe` (example.cpp) or the AHK2 source code for `VFESender.exe` (VFESender.ahk2) may be studied as working examples.
