@@ -5,6 +5,10 @@ Description
 ===========
 The **VFEObject** project implements a small COM object called **VFEMap** in a DLL (`VFEObject.dll`) that can be used by an emulator application to publish asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 application, informing it of when games are started and stopped.
 
+Source Code
+===========
+The C++ source code for `UnitTesterCPP.exe` (`UnitTesterCPP.cpp`) may be studied as a working example of how to integrate `VFEObject` into a C++ application and use it.
+
 VFEMap, Use Case
 ================
 **VFEMap** is a simple map object consisting of two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated anytime the emulator application starts or stops a game.
@@ -47,10 +51,6 @@ To ensure that **VFEListener** works _prior_ to implementation of your code, run
 * **"galaga, off"** (unit test 2)
 * **"defender, on"** (unit test 3)
 * **"defender, off"** (unit test 4)
-
-Source Code
-===========
-The C++ source code for `UnitTesterCPP.exe` (`UnitTesterCPP.cpp`) should be studied as a working example of how to integrate `VFEObject` into a C++ application and use it.
 
 Full API Technical Reference for VFEObject
 ==========================================
