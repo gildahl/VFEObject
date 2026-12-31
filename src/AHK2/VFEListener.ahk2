@@ -1,0 +1,140 @@
+#Requires AutoHotkey v2.0
+Persistent
+
+global oVoice := voice_class()
+
+global UNKNOWN := -1
+global OFF := 0
+global ON := 1
+
+TrayMenu.BuildMenu()
+
+TraySetIcon("Shell32.dll", 173)
+A_IconTip := "arcadeVFE Test Receiver"
+
+oATCStatus := ""
+try oATCStatus := ComObjActive("{28d546ac-bf06-4375-9a59-27c25e009c68}")
+
+if (!oATCStatus) {
+    oVoice.Speak("Sender object not active. Waiting")
+    SetTimer(Waiter, 500)
+}
+else {
+    oVoice.Speak("Sender object active. Listening")
+    SetTimer(Listener, 500)
+}
+
+Waiter()
+{
+    global oATCStatus
+
+    try oATCStatus := ComObjActive("{28d546ac-bf06-4375-9a59-27c25e009c68}")
+
+    if (oATCStatus) {
+        oVoice.Speak("Sender object active. Listening")
+        SetTimer(Waiter, 0)
+        SetTimer(Listener, 500)
+    }
+}
+
+Listener()
+{
+    global oATCStatus
+    static sLastRom := "", sLastStatus := ""
+
+    try {
+        sRom := oATCStatus["romname"]
+        sStatus := oATCStatus["romstatus"]
+
+        OutputDebug "sRom: " sRom "  sStatus: " sStatus
+
+        ;no message change so return
+        if (sRom == sLastRom && sStatus == sLastStatus)
+            return
+
+        if (sStatus == ON)
+            sStatusMessage := "on"
+        else if (sStatus == OFF)
+            sStatusMessage := "off"
+        else if (sStatus == UNKNOWN)
+            sStatusMessage := "Startup"
+        else
+            sStatusMessage := sStatus
+
+        oVoice.Speak(sRom)
+        Sleep 500
+        oVoice.Speak(sStatusMessage)
+
+        sLastRom := sRom
+        sLastStatus := sStatus
+    }
+    catch as e
+    {
+        try oATCStatus := ComObjActive("{28d546ac-bf06-4375-9a59-27c25e009c68}")
+
+        if (!oATCStatus) {
+            oVoice.Speak("Sender object not active. Waiting")
+            SetTimer(Listener, 0)
+            SetTimer(Waiter, 500)
+        }
+    }
+
+    breakpoint:=0
+}
+
+
+class TrayMenu
+{
+	static oTrayMenu := A_TrayMenu
+    
+	static BuildMenu()
+	{
+		TrayMenu.oTrayMenu.Delete() ;Delete standard items
+        TrayMenu.oTrayMenu.Add("E&xit", TrayMenu.FileExit)
+	}
+
+	static FileExit(*)
+	{
+		ExitApp(0)
+	}
+}
+
+class voice_class
+{
+	_enabled := true
+	_voice := []
+	_voices := []
+
+	SPERR_NO_MORE_ITEMS := 0x80045039 ;When enumerating items, the requested index is greater than the count of items.
+
+	__New()
+	{
+		deviceIndex := 0
+
+		this._voice := ComObject("SAPI.SpVoice")
+		this._voices := this._voice.GetVoices()
+
+  		;Disables speech if an error occurs
+		this.Speak("")
+	}
+
+	Speak(phrase, voiceNumber := 1, rate := 0, vol := 100)
+	{
+		if (this._enabled)
+		{
+			try
+			{
+				this._voice.Volume := vol
+				this._voice.Rate := rate
+				this._voice.Voice := this._voices.Item(voiceNumber - 1)
+				this._voice.WaitUntilDone(True)
+
+				this._voice.Speak(phrase)
+			}
+			catch
+			{
+				this._enabled := false
+			}
+		}
+	}
+}
