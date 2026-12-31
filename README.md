@@ -11,7 +11,7 @@ VFEMap
 ======
 **VFEMap** is a simple map object consisting of two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated anytime the emulator application starts or stops a game.
 
-CALL:
+TO UPDATE, CALL:
 * `map->PublishRomStatus(romname, romstatus);`
 
 WHERE:
