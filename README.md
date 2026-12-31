@@ -1,5 +1,5 @@
 # VFEObject
-### A simple COM object for asynchronous interop with arcadeVFE
+### A simple shared COM object for asynchronous interop with arcadeVFE
 
 Description
 ===========
