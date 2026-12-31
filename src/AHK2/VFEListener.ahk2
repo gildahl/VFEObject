@@ -12,7 +12,7 @@ TrayMenu.BuildMenu()
 TraySetIcon("Shell32.dll", 173)
 A_IconTip := "arcadeVFE Test Receiver"
 
-oVoice.Speak("Waiting for sender object")
+oVoice.Speak("Waiting for COM object")
 SetTimer(Poll, 500)
 
 ; Connects to the sender when needed, then announces any change
@@ -25,7 +25,7 @@ Poll()
         catch
             return
         sLastRom := "", sLastStatus := ""    ; announce the new sender's values
-        oVoice.Speak("Sender object active. Listening")
+        oVoice.Speak("COM object active. Listening")
     }
 
     try {
@@ -39,7 +39,7 @@ Poll()
     catch as e {
         OutputDebug "Read failed: " e.Message
         vfe := ""    ; drop the dead reference
-        oVoice.Speak("Sender object not active. Waiting")
+        oVoice.Speak("COM object not active. Waiting")
         return
     }
 
@@ -58,7 +58,7 @@ Poll()
     }
 
     oVoice.Speak(sRom)
-    Sleep 500
+    Sleep 100
     oVoice.Speak(sStatusMessage)
 }
 
