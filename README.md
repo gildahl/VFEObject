@@ -5,8 +5,6 @@ Description
 ===========
 The **VFEObject** project implements a small COM object called **VFEMap** in a DLL (`VFEObject.dll`) that can be used by an emulator application to publish asynchronous messages to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 application, informing it of when games are started and stopped.
 
-Source code and working examples are provided in both C++ and AHK2.
-
 VFEMap, Use Case
 ================
 **VFEMap** is a simple map object consisting of two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated anytime the emulator application starts or stops a game.
