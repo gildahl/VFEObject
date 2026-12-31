@@ -34,7 +34,7 @@ Once this is done, all the application needs to do is to use `PublishRomStatus(r
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" /></br>
 
 >[!NOTE]
->_Note that there are no sessions or handshaking between the host application and the target. The host application may update the `VFEMap` at will, whether the target is attached to it or not; and it will not trigger side effects or errors if no target application is present._
+>_Note that there are no sessions or handshaking between the host application and the target. The host application may update the `VFEMap` at will, whether the target is attached to it or not; and it will not trigger side effects or errors if target application is not present._
    
 Implementation and Testing
 ==========================
