@@ -17,6 +17,12 @@ typedef HRESULT (__stdcall *UnregisterFn)(void);
 
 int main()
 {
+     // Note that CoInitializeEx must be called on the same thread that calls RegisterActiveObject.
+     // The COM apartment model is single-threaded, so the COM runtime will not allow
+	 // other threads to call into the registered object. If your application has already initialized COM
+     // or WinRT, you can skip this initialization along with the failure check. Otherwise, call it before
+     // RegisterVFEObject. If you need to call this from another thread, you must call CoInitializeEx on
+     // that thread first, and then call RegisterVFEObject from that thread.
     HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (FAILED(hr)) return 1;
 
@@ -39,11 +45,14 @@ int main()
 
                 bool running = true;
                 for (const auto& step : steps) {
-                    running = ComSafeWait(4000);   // 4 seconds between changes
+                    running = ComSafeWait(4000);  
                     if (!running) break;
+
+                    //Set VFEMap to various test values separated by 4 second pauses.
                     map->PublishRomStatus(step.name, step.status);
                 }
 
+				//Wait here for user to click OK in the message box before unregistering and exiting.
                 if (running) {
                     MessageBoxW(nullptr, L"Click OK to unregister and exit.",
                                 L"VFEObject example", MB_OK);
