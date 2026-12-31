@@ -29,7 +29,7 @@ To utilize **VFEObject**, the application must, at the time of initialization:
 3. Use `VFEMap::Create()` to create a new `VFEMap` and initialize it to `romname = ""` and `romstatus = -1`.
 4. Use `RegisterVFEObject(map)` to register the map object, allowing **arcadeVFE** (or the test listener, **VFEListener**) to see it.
 
-Once this is done, all the application needs to do is to use `PublishRomStatus(romname, romstatus)` whenever a game is started or stopped.
+Once this is done, all the application needs to do is to use `PublishRomStatus(romname, romstatus)`, as described above, whenever a game is started or stopped.
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" /></br>
 
