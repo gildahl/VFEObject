@@ -9,8 +9,8 @@ TLDR
 ====
 Despite the probably excessive amounts of detail below, you may only need to do the following to figure out how to integrate this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
-2. Run `VFEListener.exe` (it runs in the tray).
-3. Run `UnitTesterCPP.exe`. Make sure the volume on your computer is not muted. If you hear talking, the listener is working. Wait for the test to complete, then click on the button that appears to close.
+2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "Sender object not active. Waiting".
+3. Run `UnitTesterCPP.exe`. If you hear further talking, the listener is working. Wait for the test to complete, then click on the button that appears to close.
 4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` souce code file to see how it works, then integrate that code into your emulator hosting application. If you need more information, see the remaining documentation below.
 5. When you're all done, you can close `VFEListener` by right-clicking on it and selecting `Exit`.
 
