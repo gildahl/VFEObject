@@ -5,8 +5,8 @@ Description
 ===========
 This project implements a small COM object called **VFEMap** inside a DLL (`VFEObject.dll`). This map has two property fields: _romname_ and _romstatus_. When the map is registered by a host application using the DLL, it becomes visible to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 front-end application, which is able to read the values of these two fields dynamically (and asynchronously) as the host application changes them, thereby providing a means to inform **arcadeVFE** when games are being started and stopped.
 
-TLDR
-====
+TL;DR
+=====
 Despite the probably excessive amounts of detail below, you may only need to do the following to figure out how to integrate this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
 2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "Sender object not active. Waiting".
