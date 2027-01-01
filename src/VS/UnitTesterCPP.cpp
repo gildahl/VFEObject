@@ -49,7 +49,7 @@ int main()
                     if (!running) break;
 
                     //Set VFEMap to various test values separated by 4 second pauses.
-                    map->PublishRomStatus(step.name, step.status);
+                    map->UpdateRomStatus(step.name, step.status);
                 }
 
 				//Wait here for user to click OK in the message box before unregistering and exiting.

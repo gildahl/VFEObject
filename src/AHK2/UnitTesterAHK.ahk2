@@ -21,18 +21,18 @@ if (hr < 0) {
 OnExit((*) => (DllCall("VFEObject\UnregisterVFEObject", "Int"), 0))
 
 Sleep 4000
-PublishRomStatus("galaga", ON)
+UpdateRomStatus("galaga", ON)
 Sleep 4000
-PublishRomStatus("galaga", OFF)
+UpdateRomStatus("galaga", OFF)
 Sleep 4000
-PublishRomStatus("defender", ON)
+UpdateRomStatus("defender", ON)
 Sleep 4000
-PublishRomStatus("defender", OFF)
+UpdateRomStatus("defender", OFF)
 Sleep 4000
 ExitApp
 
 ; Changes both values without letting a client read in between
-PublishRomStatus(romname, romstatus)
+UpdateRomStatus(romname, romstatus)
 {
     Critical
     oATCStatus["romname"] := romname

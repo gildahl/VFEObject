@@ -24,7 +24,7 @@ public:
     }
 
     // Changes both values in one step.
-    void PublishRomStatus(const wchar_t* romname, long romstatus)
+    void UpdateRomStatus(const wchar_t* romname, long romstatus)
     {
         std::wstring newName = romname ? romname : L"";   // allocate outside the lock
         AcquireSRWLockExclusive(&lock_);
