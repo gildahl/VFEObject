@@ -3,7 +3,7 @@
 
 Description
 ===========
-This project implements a small COM object called **VFEMap** inside a DLL (`VFEObject.dll`). This map object has two property fields: romname and romstatus. When the map is registered using the DLL, it becomes visible to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 front-end application, which is able to read the values of these two fields dynamically (and asynchronously) as the host application changes them, thereby providing a means to inform **arcadeVFE** when games are being started and stopped.
+This project implements a small COM object called **VFEMap** inside a DLL (`VFEObject.dll`). This map has two property fields: romname and romstatus. When the map is registered using the DLL, it becomes visible to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 front-end application, which is able to read the values of these two fields dynamically (and asynchronously) as the host application changes them, thereby providing a means to inform **arcadeVFE** when games are being started and stopped.
 
 TLDR
 ====
