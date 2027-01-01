@@ -9,7 +9,7 @@ TLDR
 ====
 Despite the probably excessive amounts of detail below, you may only need to do the following to figure out how to integrate with this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
-2. Run `VFEListener.exe` (it runs in the tray...right-click on it and select Exit to close when you're done with it).
+2. Run `VFEListener.exe` (it runs in the tray...right-click on it and select `Exit` to close when you're done with it).
 3. Run `UnitTesterCPP.exe`. Make sure the volume on your computer is not muted. If you hear the listener talking, you're almost there.
 4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` souce code file to see how it works, then integrate that code into your emulator hosting application. If you need more information, see the remaining documentation below.
 
