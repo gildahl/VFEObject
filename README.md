@@ -27,7 +27,7 @@ VFEMap - Use Case
 **VFEMap** is a simple map object with two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated by the host application anytime a game is started or stopped.
 
 TO UPDATE, CALL:
-* `map->PublishRomStatus(romname, romstatus);`
+* `map->UpdateRomStatus(romname, romstatus);`
 
 WHERE:
 * `romname` is the name of the game rom whose status is being reported (please set to "" on initialization).
@@ -44,7 +44,7 @@ To utilize **VFEObject**, the hosting application must, at the time of initializ
 3. Use `VFEMap::Create()` to create a new `VFEMap` and initialize it to `romname = ""` and `romstatus = -1`.
 4. Use `RegisterVFEObject(map)` to register the map object, allowing **arcadeVFE** (or the test listener, **VFEListener**) to see it.
 
-Once this is done, all the application needs to do is to use `PublishRomStatus(romname, romstatus)`, as described above, whenever a game is started or stopped.
+Once this is done, all the application needs to do is to use `UpdateRomStatus(romname, romstatus)`, as described above, whenever a game is started or stopped.
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" /></br>
 
@@ -129,10 +129,10 @@ Removes the registration made by the DLL. Call it before unloading the DLL or ca
 | Member | Description |
 | --- | --- |
 | `static VFEMap* Create(const wchar_t* romname, long romstatus)` | Returns a new object with a reference count of 1. A null name becomes an empty string. |
-| `void PublishRomStatus(const wchar_t* romname, long romstatus)` | Changes both values in one step and increments the version. |
+| `void UpdateRomStatus(const wchar_t* romname, long romstatus)` | Changes both values in one step and increments the version. |
 | `AddRef()`, `Release()` | Standard COM reference counting. Call `Release` when done; never `delete` the object. |
 
-`PublishRomStatus` and `Create` can throw `std::bad_alloc`.
+`UpdateRomStatus` and `Create` can throw `std::bad_alloc`.
 
 ### Status constants
 
