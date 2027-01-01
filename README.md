@@ -7,7 +7,7 @@ This project implements a small COM object called **VFEMap** inside a DLL (`VFEO
 
 TL;DR
 =====
-Despite the probably excessive amounts of detail below, you may only need to do the following to figure out how to integrate this:
+Despite the amount of detail below, you may only need to do the following to figure out how to integrate this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
 2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "Sender object not active. Waiting".
 3. Run `UnitTesterCPP.exe`. If you hear further talking, the listener is working. Wait for the test to complete, then click on the button that appears to close.
