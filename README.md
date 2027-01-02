@@ -63,7 +63,7 @@ For 64-bit Windows programs that publish a ROM name and status to other processe
 
 VFEObject.dll publishes two values, `romname` and `romstatus`, through a COM object in the Windows Running Object Table. The DLL handles COM initialization, registration and message processing on its own thread. The program that loads it needs none of these.
 
-The DLL is built for x64 only, so the loading program must be 64-bit. The public declarations are in `VFEObject.h`.
+The DLL is built for x64 only, so the loading program must be 64-bit. The public declarations are in `VFEObject.h`. Another header, `VFEClient.h` is also provided that can be optionally used to make the code a little cleaner.
 
 ## How it works with VFEListener (a mock for arcadeVFE during testing)
 
