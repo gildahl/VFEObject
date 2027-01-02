@@ -27,7 +27,7 @@ Usage
 TO INITIALIZE, CALL:
 * `VFEUpdateRomStatus("", -1);`
 
-TO UPDATE, CALL:
+TO UPDATE A GAME'S STATUS, CALL:
 * `VFEUpdateRomStatus(romname, romstatus);` 
 
 WHERE:
