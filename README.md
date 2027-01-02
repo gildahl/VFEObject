@@ -43,7 +43,7 @@ WHERE:
 
 Implementation and Testing
 ==========================
-To prepare for implementation into an application like ATC, download the [release package](https://github.com/gildahl/VFEObject/releases) and run `VFEListener.exe` (making sure `VFEObject.dll` is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (_**arcadeVFE** is NOT needed for implementation or testing_). When your application is running correctly, **VFEListener** will provide verbal announcements whenever `romname` or `romstatus` are updated. This is how you will know that your application is working. To close **VFEListener**, right-click on its icon and select `Exit`.
+To prepare for implementation into an application like ATC, download the [release package](https://github.com/gildahl/VFEObject/releases) and run `VFEListener.exe` (making sure `VFEObject.dll` is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (_**arcadeVFE** is NOT needed for testing_). When your application is running correctly, **VFEListener** will provide verbal announcements whenever `romname` or `romstatus` are updated. This is how you will know that your application is working. To close **VFEListener**, right-click on its icon and select `Exit`.
 
 To ensure that **VFEListener** works _prior_ to implementation of your code, run `UnitTesterCPP.exe` while VFEListener is running to execute a short series of test messages to the the listener. When you do, you should hear:
 
