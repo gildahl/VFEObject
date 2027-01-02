@@ -39,9 +39,8 @@ WHERE:
   * `-1` : **UNKNOWN** - only used at initialization.
 
 >[!NOTE]
-> * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the update function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
-
-_For example try running UnitTesterCPP.exe without the listener, and you'll see that it doesn't care. Or running UnitTesterCPP.exe first, and then the listener, and you'll see that it starts announcing the tests already in progress. They are fully independent._
+> * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the update function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._</br></br>
+ _For example try running UnitTesterCPP.exe without the listener, and you'll see that it doesn't care. Or running UnitTesterCPP.exe first, and then the listener, and you'll see that it starts announcing the tests already in progress. They are fully independent._
 
 Implementation and Testing
 ==========================
