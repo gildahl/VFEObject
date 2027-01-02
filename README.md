@@ -137,17 +137,16 @@ int main()
     HMODULE dll = LoadLibraryW(L"VFEObject.dll");
     if (!dll) return 1;
 
-    auto update = reinterpret_cast<decltype(&VFEUpdateRomStatus)>(
+    auto pfnVFEUpdateRomStatus = reinterpret_cast<decltype(&VFEUpdateRomStatus)>(
         GetProcAddress(dll, "VFEUpdateRomStatus"));
-    auto shutdown = reinterpret_cast<decltype(&VFEShutdown)>(
+    auto pfnVFEShutdown = reinterpret_cast<decltype(&VFEShutdown)>(
         GetProcAddress(dll, "VFEShutdown"));
     if (!update || !shutdown) return 1;
 
-    HRESULT hr = update(L"galaga", RomStatuses::ON);
+    HRESULT hr = pfnVFEUpdateRomStatus(L"galaga", RomStatuses::ON);
     if (FAILED(hr)) printf("Failed: 0x%08lX\n", (unsigned long)hr);
 
-    Sleep(4000);    // give clients time to read
-    shutdown();
+    pfnVFEShutdown();
     return 0;
 }
 ```
@@ -164,7 +163,6 @@ hr := DllCall("VFEObject\VFEUpdateRomStatus", "WStr", "galaga", "Int", 1, "Int")
 if (hr < 0)
     MsgBox Format("Failed: 0x{:08X}", hr & 0xFFFFFFFF)
 
-Sleep 4000    ; give clients time to read
 DllCall("VFEObject\VFEShutdown", "Int")
 ```
 
