@@ -3,7 +3,7 @@
 
 Description
 ===========
-This project implements a small COM object in a dll that can be used to share game start and stop activity with **arcadeVFE**. This is accomplished using a function called `VFEUpdateRomStatus` that takes two parameters, _romname_ and _romstatus_, and shares them with **arcadeVFE** (or the test listener, **VFEListener**), thereby providing a simple means for applications using this dll to actively inform **arcadeVFE** (or **VFEListener**) when games are being started and stopped with a very small amount of code.
+This project implements a small COM object in a dll that can be used to share game start and stop activity with **arcadeVFE**. This is accomplished using a function called `VFEUpdateRomStatus` that takes two parameters, _romname_ and _romstatus_, and shares them with **arcadeVFE** (or the test listener, **VFEListener**), thereby providing a simple means for applications using this dll to actively inform **arcadeVFE** (or **VFEListener**) when games are being started. Since the dll encapsulates all the COM logic, it can be implemented in a the host application with a very small amount of code.
 
 TLDR
 ====
