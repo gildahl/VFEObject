@@ -3,57 +3,47 @@
 
 Description
 ===========
-This project implements a small COM object called **VFEMap** inside a DLL (`VFEObject.dll`). This map has two property fields: _romname_ and _romstatus_. When the map is registered by a host application using the DLL, it becomes visible to [arcadeVFE](https://github.com/gildahl/arcadeVFE), an AutoHotKey v.2 front-end application, which is able to read the values of these two fields dynamically (and asynchronously) as the host application changes them, thereby providing a means to inform **arcadeVFE** when games are being started and stopped.
+This project implements a small COM object in a dll that can be used to share game start and stop activity with **arcadeVFE**. This is accomplished using a function called `VFEUpdateRomStatus` that takes two parameters, _romname_ and _romstatus_, and shares them with **arcadeVFE** (or the test listener, **VFEListener**), thereby providing a simple means for applications using this dll to actively inform **arcadeVFE** (or **VFEListener**) when games are being started or stopped. Since the dll encapsulates all the COM logic, it can be implemented in the host application with a very small amount of code.
 
 TLDR
 ====
-Despite the probably excessive amounts of detail below, you may only need to do the following to figure out how to integrate this:
+More detail is provided below, but you may only need to do the following to figure out how to integrate this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
 2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "Sender object not active. Waiting".
-3. Run `UnitTesterCPP.exe`. If you hear further talking, the listener is working. Wait for the test to complete, then click on the button that appears to close.
-4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` souce code file to see how it works, then integrate that code into your emulator hosting application. If you need more information, see the remaining documentation below.
-5. When you're all done, you can close `VFEListener` by right-clicking on it and selecting `Exit`.
+3. Run `UnitTesterCPP.exe`. If you hear hear it talking through a few tests, the listener is working. Wait for the tests to complete, then click on the Ok button to close. You're almost there.
+4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` source code file to see how it works, then integrate the necessary code into your application using the **VFEListener** to test (you don't need **arcadeVFE**). If you need more information, see the remaining documentation below.
+5. When you're all done, you can close **VFEListener** by right-clicking on it in the tray and selecting `Exit`.
 
 Releases
 ========
 The binaries provided in [Releases](https://github.com/gildahl/VFEObject/releases) include:
-* `VFEObject.dll`: The dll library hosting the `VFEMap` object.
-* `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** when testing applications that use VFEObject.dll.
-* `UnitTestCPP.exe`: A C++ coded set of unit tests that can be heard by the listener, whose source code can be examined to learn how to implement `VFEObject` in a C++ application.
-* `UnitTestAHK.exe`: An AHK coded set of unit tests that can be heard by the listener, whose source code can be examined to learn how to implement `VFEObject` in an AHK application. 
+* `VFEObject.dll`: The COM library used to communicate romname and romstatus to **arcadeVFE**.
+* `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** while testing applications that use `VFEObject.dll`.
+* `UnitTestCPP.exe`: A C++ coded set of unit tests that can be heard by the listener, whose source code can be used to learn how to implement `VFEObject` in a C++ application.
+* `UnitTestAHK.exe`: An alternative version of the unit tester written in AHK v.2. 
 
-VFEMap - Use Case
-================
-**VFEMap** is a simple map object with two properties called `romname` (a string) and `romstatus` (an integer). These two properties should be updated by the host application anytime a game is started or stopped.
+Usage 
+=====
+TO INITIALIZE, CALL:
+* `VFEUpdateRomStatus("", -1);`
 
 TO UPDATE, CALL:
-* `map->UpdateRomStatus(romname, romstatus);`
+* `VFEUpdateRomStatus(romname, romstatus);` 
 
 WHERE:
-* `romname` is the name of the game rom whose status is being reported (please set to "" on initialization).
+* `romname` is the name of the game rom whose status is being reported (such as "_galaga_"), and
 * `romstatus` is the new status of a game identified by `romname`. This status should be updated anytime a game is started or stopped. It may have one of the following integer values:
-  * `-1` : **UNKNOWN** - set on initialization (i.e. when `romname` is set to "").
-  * `0` : **OFF** - set when a game identified by `romname` has been turned off.
+
   * `1` : **ON** - set when a game identified by `romname` has been turned on.
-
-Operational Flow
-================
-To utilize **VFEObject**, the hosting application must, at the time of initialization:
-1. Call `CoInitializeEx()` to initialize a COM thread for the application. Note that this may not be necessary if the application already owns an initialized COM thread. See comments in the `UnitTestCPP.cpp` example code and API documentation below.
-2. Load `VFEObject.dll`.
-3. Use `VFEMap::Create()` to create a new `VFEMap` and initialize it to `romname = ""` and `romstatus = -1`.
-4. Use `RegisterVFEObject(map)` to register the map object, allowing **arcadeVFE** (or the test listener, **VFEListener**) to see it.
-
-Once this is done, all the application needs to do is to use `UpdateRomStatus(romname, romstatus)`, as described above, whenever a game is started or stopped.
-
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/72514214-b2f2-4da1-a137-851ed6dea0a2" /></br>
+  * `0` : **OFF** - set when a game identified by `romname` has been turned off.
+  * `-1` : **UNKNOWN** - only used at initialization.
 
 >[!NOTE]
->_Note that there are no sessions or handshaking between the host application and the target. The host application may update the `VFEMap` at will, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
-   
+> * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the update function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
+
 Implementation and Testing
 ==========================
-To prepare for implementation into an application, download the [release package](https://github.com/gildahl/VFEObject/releases) and run `VFEListener.exe` (making sure `VFEObject.dll` is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (_**arcadeVFE** is NOT needed for implementation or testing_). When your application is running correctly, VFEListener will provide verbal announcements whenever `romname` or `romstatus` are updated. This is how you will know that your application is working. To close VFEListener, right-click on its icon and select `Exit`.
+To prepare for implementation into an application like ATC, download the [release package](https://github.com/gildahl/VFEObject/releases) and run `VFEListener.exe` (making sure `VFEObject.dll` is in the same folder). This application will run in the tray and will act as a proxy for **arcadeVFE** while you are testing (_**arcadeVFE** is NOT needed for testing_). When your application is running correctly, **VFEListener** will provide verbal announcements whenever `romname` or `romstatus` are updated. This is how you will know that your application is working. To close **VFEListener**, right-click on its icon and select `Exit`.
 
 To ensure that **VFEListener** works _prior_ to implementation of your code, run `UnitTesterCPP.exe` while VFEListener is running to execute a short series of test messages to the the listener. When you do, you should hear:
 
@@ -65,105 +55,136 @@ To ensure that **VFEListener** works _prior_ to implementation of your code, run
 * **"defender, on"** (unit test 3)
 * **"defender, off"** (unit test 4)
 
-Full API Technical Reference for VFEObject
-==========================================
+Full API Technical Reference for VFEObject.dll
+==============================================
+For 64-bit Windows programs that publish a ROM name and status to other processes.
 
 ## Overview
 
-VFEObject shares a two-field map with other processes through the COM Running Object Table (ROT). The host creates the map and registers it. Clients such as AutoHotkey v2 look it up and call into the host, while the host is running.
+VFEObject.dll publishes two values, `romname` and `romstatus`, through a COM object in the Windows Running Object Table. The DLL handles COM initialization, registration and message processing on its own thread. The program that loads it needs none of these.
 
-| Item | Value |
-| --- | --- |
-| Binary | `VFEObject.dll` (64-bit) |
-| Headers | `VFEObject.h`, `VFEMap.h`, `ComSafeWait.h` |
-| CLSID (`CLSID_VFEObject`) | `{28d546ac-bf06-4375-9a59-27c25e009c68}` |
-| Libraries | `ole32`, `oleaut32`, `uuid`; `user32` for the helper and example |
+The DLL is built for x64 only, so the loading program must be 64-bit. The public declarations are in `VFEObject.h`.
 
-## Requirements
+## How it works with VFEListener (a mock for arcadeVFE during testing)
 
-- Initialize COM on the calling thread before registering. If the application has already done so, don’t initialize it again.
-- Register and unregister on the same long-lived thread.
-- On a single-threaded apartment (STA) thread, keep processing messages, or client calls will stall.
-- Run host and clients at the same privilege level.
+<img width="600" alt="chart-80cfb327ff93339b" src="https://github.com/user-attachments/assets/2b027701-1e35-49b1-92e8-6f5d3069fbf2" />
 
-## Exported functions
+The Running Object Table is only used to find the object. Reads then go to the DLL’s thread in the publisher process.
 
-Both functions use `__stdcall`, have C linkage and return an `HRESULT`.
+## Status values
 
-### RegisterVFEObject
+| Constant (`RomStatuses`) | Value | Meaning |
+| --- | --- | --- |
+| `UNKNOWN` | -1 | Initializing or not yet known |
+| `OFF` | 0 | Off |
+| `ON` | 1 | On |
+
+The DLL does not check the range of `romstatus`.
+
+## VFEUpdateRomStatus
 
 ```cpp
-HRESULT RegisterVFEObject(IDispatch* map);
+HRESULT __stdcall VFEUpdateRomStatus(const wchar_t* romname, long romstatus);
 ```
 
-`map` is a `VFEMap`, an AutoHotkey v2 `Map`, or another `IDispatch` object whose default member returns a value for a key. It must hold a string `romname` and an integer `romstatus`. Keys are case-sensitive. Types are checked only at registration.
+Publishes both values in one step. The first call creates and registers the object. Later calls update it.
 
-The ROT holds a strong reference to the object. A later successful call replaces the previous registration.
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `romname` | `const wchar_t*` | Null-terminated UTF-16 string. The DLL copies it. A null pointer is treated as an empty string. |
+| `romstatus` | `long` (32-bit) | One of the status values above. |
+
+**Returns**
 
 | Result | Meaning |
 | --- | --- |
-| `S_OK` | Registered |
-| `E_POINTER` | `map` is null |
-| `DISP_E_TYPEMISMATCH` | A field has the wrong type |
-| `E_OUTOFMEMORY` | A string could not be allocated |
-| Other failure | Returned by the map (for example, a missing key) or by `RegisterActiveObject` |
+| `S_OK` | The values were published. |
+| `E_OUTOFMEMORY` | Memory allocation failed. |
+| Other failure code | Starting the thread, initializing COM or registering the object failed. The next call tries again. |
 
-### UnregisterVFEObject
+Test the result with `SUCCEEDED` or `FAILED`.
+
+## VFEShutdown
 
 ```cpp
-HRESULT UnregisterVFEObject(void);
+HRESULT __stdcall VFEShutdown(void);
 ```
 
-Removes the registration made by the DLL. Call it before unloading the DLL or calling `CoUninitialize`.
+Unregisters the object, disconnects clients and stops the DLL’s thread. Call it before your program exits. A later call to `VFEUpdateRomStatus` registers a new object.
 
 | Result | Meaning |
 | --- | --- |
-| `S_OK` | Unregistered |
-| `S_FALSE` | Nothing was registered |
-| Other failure | Returned by `RevokeActiveObject` |
+| `S_OK` | The object was shut down. |
+| `S_FALSE` | Nothing was registered. |
 
-## VFEMap class
+If a program exits without calling it, clients may briefly see a leftover registration.
 
-`VFEMap` is a header-only `IDispatch` implementation for C++ hosts. It is compiled into your program and is not exported by the DLL.
+## Usage rules
+
+- Both functions can be called from any thread. Calls are serialized inside the DLL.
+- Do not call either function from `DllMain`, because it can deadlock.
+- After the first `VFEUpdateRomStatus` call, the DLL stays loaded until the process ends, even if you call `FreeLibrary`.
+
+## Calling from C++
+
+```cpp
+#include <cstdio>
+#include "VFEObject.h"
+
+int main()
+{
+    HMODULE dll = LoadLibraryW(L"VFEObject.dll");
+    if (!dll) return 1;
+
+    auto update = reinterpret_cast<decltype(&VFEUpdateRomStatus)>(
+        GetProcAddress(dll, "VFEUpdateRomStatus"));
+    auto shutdown = reinterpret_cast<decltype(&VFEShutdown)>(
+        GetProcAddress(dll, "VFEShutdown"));
+    if (!update || !shutdown) return 1;
+
+    HRESULT hr = update(L"galaga", RomStatuses::ON);
+    if (FAILED(hr)) printf("Failed: 0x%08lX\n", (unsigned long)hr);
+
+    Sleep(4000);    // give clients time to read
+    shutdown();
+    return 0;
+}
+```
+
+## Calling from AutoHotkey v2
+
+```autohotkey
+#Requires AutoHotkey v2.0 64-bit
+
+if !DllCall("LoadLibrary", "Str", A_ScriptDir "\VFEObject.dll", "Ptr")
+    throw OSError()
+
+hr := DllCall("VFEObject\VFEUpdateRomStatus", "WStr", "galaga", "Int", 1, "Int")
+if (hr < 0)
+    MsgBox Format("Failed: 0x{:08X}", hr & 0xFFFFFFFF)
+
+Sleep 4000    ; give clients time to read
+DllCall("VFEObject\VFEShutdown", "Int")
+```
+
+## Reading the values from a client
+
+The object’s CLSID is `{28D546AC-BF06-4375-9A59-27C25E009C68}`. It implements `IDispatch` and behaves like a small AutoHotkey v2 `Map`.
 
 | Member | Description |
 | --- | --- |
-| `static VFEMap* Create(const wchar_t* romname, long romstatus)` | Returns a new object with a reference count of 1. A null name becomes an empty string. |
-| `void UpdateRomStatus(const wchar_t* romname, long romstatus)` | Changes both values in one step and increments the version. |
-| `AddRef()`, `Release()` | Standard COM reference counting. Call `Release` when done; never `delete` the object. |
+| `obj["romname"]` | The ROM name (string). |
+| `obj["romstatus"]` | The status (32-bit integer). |
+| `obj.Has(key)` | 1 if the key exists, otherwise 0. |
+| `obj.Count` | Always 2. |
+| `obj.Version` | Starts at 0 for each new object and goes up on every update, even if the values are the same. |
 
-`UpdateRomStatus` and `Create` can throw `std::bad_alloc`.
+Keys are case-sensitive. Clients can also assign to the two keys, which changes the shared values and increases `Version`.
 
-### Status constants
-
-| Constant | Value |
-| --- | --- |
-| `RomStatuses::UNKNOWN` | -1 |
-| `RomStatuses::OFF` | 0 |
-| `RomStatuses::ON` | 1 |
-
-These are conventions. `VFEMap` does not restrict `romstatus` to them.
-
-## Client interface
-
-| AutoHotkey syntax | Access | Description |
-| --- | --- | --- |
-| `vfe["romname"]` | Read, write | ROM name |
-| `vfe["romstatus"]` | Read, write | ROM status |
-| `vfe.Has(key)` | Method | 1 if the key exists, otherwise 0 |
-| `vfe.Count` | Read | Always 2 |
-| `vfe.Version` | Read | Starts at 0 and increases on every change |
-
-Reading or writing any other key fails with `DISP_E_UNKNOWNNAME`.
-
-`Version` belongs to `VFEMap`. An AutoHotkey host must add its own `Version` property to its `Map` and increment it on each change.
-
-### Reading a matching pair
-
-The two values are read in separate calls, so check that nothing changed in between:
+To read a matching pair, read `Version`, read both values, then read `Version` again. Retry if it changed.
 
 ```autohotkey
-vfe := ComObjActive("{28d546ac-bf06-4375-9a59-27c25e009c68}")
+vfe := ComObjActive("{28D546AC-BF06-4375-9A59-27C25E009C68}")
 Loop {
     before := vfe.Version
     name := vfe["romname"]
@@ -171,47 +192,9 @@ Loop {
 } until (vfe.Version = before)
 ```
 
-Calls fail once the host exits. Catch the error, drop the reference and look the object up again.
+`ComObjActive` throws an error when no object is registered. Reads fail after the publisher shuts down, so release the reference and connect again.
 
-## Helper: ComSafeWait
+## Limitations
 
-```cpp
-bool ComSafeWait(DWORD durationMs);
-```
-
-Waits while processing window and COM messages, for hosts with no message loop of their own. Returns `false` if `WM_QUIT` arrives, after posting it again for the caller. It is defined in `ComSafeWait.h`.
-
-## C++ example
-
-```cpp
-#include <windows.h>
-#include "VFEObject.h"
-#include "VFEMap.h"
-#include "ComSafeWait.h"
-
-int main()
-{
-    if (FAILED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) return 1;
-
-    HMODULE dll = LoadLibraryW(L"VFEObject.dll");
-    if (dll) {
-        auto reg = reinterpret_cast<decltype(&RegisterVFEObject)>(
-            GetProcAddress(dll, "RegisterVFEObject"));
-        auto unreg = reinterpret_cast<decltype(&UnregisterVFEObject)>(
-            GetProcAddress(dll, "UnregisterVFEObject"));
-
-        if (reg && unreg) {
-            VFEMap* map = VFEMap::Create(L"galaga", RomStatuses::ON);
-            if (SUCCEEDED(reg(map))) {
-                ComSafeWait(30000);   // clients can connect for 30 seconds
-                unreg();
-            }
-            map->Release();
-        }
-        FreeLibrary(dll);
-    }
-    CoUninitialize();
-    return 0;
-}
-```
-
+- The publisher and clients should run at the same privilege level (both elevated or both not).
+- Use one publishing process at a time. With several, which object a client receives is not defined.
