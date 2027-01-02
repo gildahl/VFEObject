@@ -3,32 +3,32 @@
 
 Description
 ===========
-This project implements a small COM object implemented as a dll, that exposes an `UpdateRomStatus` function. This function takes two parameters, _romname_ and _romstatus_, and makes them visible to **arcadeVFE** (or the test listener, **VFEListener**), thereby providing a means for applications using this dll to actively inform **arcadeVFE** (or **VFEListener**) when games are being started and stopped.
+This project implements a small COM object in a dll, that through a function called `VFEUpdateRomStatus`. This function takes two parameters, _romname_ and _romstatus_, and makes them visible to **arcadeVFE** (or the test listener, **VFEListener**), thereby providing a simple means for applications using this dll to actively inform **arcadeVFE** (or **VFEListener**) when games are being started and stopped with a very small amount of code.
 
 TLDR
 ====
-Despite the amount of detail below, you may only need to do the following to figure out how to integrate this:
+More detail is provided below, but you may only need to do the following to figure out how to integrate this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
 2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "Sender object not active. Waiting".
-3. Run `UnitTesterCPP.exe`. If you hear further talking, the listener is working. Wait for the test to complete, then click on the button that appears to close.
-4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` source code file to see how it works, then integrate the necessary code using the **VFEListener** to test (you don't need **arcadeVFE**). If you need more information, see the remaining documentation below.
+3. Run `UnitTesterCPP.exe`. If you hear hear it talking through a few tests, the listener is working. Wait for the tests to complete, then click on the Ok button to close.
+4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` source code file to see how it works, then integrate the necessary code into your application using the **VFEListener** to test (you don't need **arcadeVFE**). If you need more information, see the remaining documentation below.
 5. When you're all done, you can close **VFEListener** by right-clicking on it in the tray and selecting `Exit`.
 
 Releases
 ========
 The binaries provided in [Releases](https://github.com/gildahl/VFEObject/releases) include:
-* `VFEObject.dll`: The dll library hosting the `VFEMap` object.
-* `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** when testing applications that use VFEObject.dll.
-* `UnitTestCPP.exe`: A C++ coded set of unit tests that can be heard by the listener, whose source code can be examined to learn how to implement `VFEObject` in a C++ application.
-* `UnitTestAHK.exe`: An AHK coded set of unit tests that can be heard by the listener, whose source code can be examined to learn how to implement `VFEObject` in an AHK application. 
+* `VFEObject.dll`: The COM library used to communicate romname and romstatus to **arcadeVFE**.
+* `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** while testing applications that use `VFEObject.dll`.
+* `UnitTestCPP.exe`: A C++ coded set of unit tests that can be heard by the listener, whose source code can be used to learn how to implement `VFEObject` in a C++ application.
+* `UnitTestAHK.exe`: An alternative version of the unit tester written in AHK v.2. 
 
-Usage
+Usage 
 =====
 TO INITIALIZE, CALL:
-* `vfe.UpdateRomStatus("", -1);`
+* `VFEUpdateRomStatus("", -1);`
 
 TO UPDATE, CALL:
-* `vfe.UpdateRomStatus(romname, romstatus);` 
+* `VFEUpdateRomStatus(romname, romstatus);` 
 
 WHERE:
 * `romname` is the name of the game rom whose status is being reported (such as "_galaga_"), and
@@ -37,7 +37,7 @@ WHERE:
   * `1` : **ON** - set when a game identified by `romname` has been turned on.
 
 >[!NOTE]
->_Note that there are no sessions or handshaking between the host application and the target. The host application may call the updatre function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
+> * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the updatre function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
 
 Implementation and Testing
 ==========================
