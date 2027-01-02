@@ -25,10 +25,10 @@ The binaries provided in [Releases](https://github.com/gildahl/VFEObject/release
 Usage 
 =====
 TO INITIALIZE, CALL:
-* `VFEUpdateRomStatus("", -1);`
+* ```VFEUpdateRomStatus("", -1);```
 
 TO UPDATE A GAME'S STATUS, CALL:
-* `VFEUpdateRomStatus(romname, romstatus);` 
+* ```VFEUpdateRomStatus( romname, romstatus );``` 
 
 WHERE:
 * `romname` is the name of the game rom whose status is being reported (such as "_galaga_"), and
