@@ -36,7 +36,7 @@ WHERE:
 
   * `1` : **ON** - set when the game identified by `romname` has been turned on.
   * `0` : **OFF** - set when the game identified by `romname` has been turned off.
-  * `-1` : **UNKNOWN** - only used at initialization, or if status cannot be determmined.
+  * `-1` : **UNKNOWN** - only used at initialization, or if status cannot be determined.
 
 >[!NOTE]
 > * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the update function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._</br></br>
