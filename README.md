@@ -18,7 +18,7 @@ Releases
 ========
 The binaries provided in [Releases](https://github.com/gildahl/VFEObject/releases) include:
 * `VFEObject.dll`: The COM library used to communicate romname and romstatus to **arcadeVFE**.
-* `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** while testing applications that use `VFEObject.dll`.
+* `VFEListener.exe`: An AHK listener that proxies for **arcadeVFE** while testing applications that use VFEObject.dll.
 * `UnitTestCPP.exe`: A C++ coded set of unit tests that can be heard by the listener, whose source code can be used to learn how to implement `VFEObject` in a C++ application.
 * `UnitTestAHK.exe`: An alternative version of the unit tester written in AHK v.2. 
 
