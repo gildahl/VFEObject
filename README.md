@@ -39,7 +39,7 @@ WHERE:
   * `-1` : **UNKNOWN** - only used at initialization.
 
 >[!NOTE]
-> * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the updatre function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
+> * _Note that there are no sessions or handshaking between the host application and the target. The host application may call the update function at any time, whether the target is attached to it or not; and it will not trigger side-effects or errors if the target application is not present._
 
 Implementation and Testing
 ==========================
