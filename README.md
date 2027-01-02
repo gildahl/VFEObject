@@ -10,7 +10,7 @@ TLDR
 More detail is provided below, but you may only need to do the following to figure out how to integrate this:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
 2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "Sender object not active. Waiting".
-3. Run `UnitTesterCPP.exe`. If you hear hear it talking through a few tests, the listener is working. Wait for the tests to complete, then click on the Ok button to close.
+3. Run `UnitTesterCPP.exe`. If you hear hear it talking through a few tests, the listener is working. Wait for the tests to complete, then click on the Ok button to close. You're almost there.
 4. Grab the VS C++ project files in [/src/VS](https://github.com/gildahl/VFEObject/tree/master/src/VS) and study the `UnitTesterCPP.cpp` source code file to see how it works, then integrate the necessary code into your application using the **VFEListener** to test (you don't need **arcadeVFE**). If you need more information, see the remaining documentation below.
 5. When you're all done, you can close **VFEListener** by right-clicking on it in the tray and selecting `Exit`.
 
