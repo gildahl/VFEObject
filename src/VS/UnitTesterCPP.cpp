@@ -1,73 +1,69 @@
 /*
- *    The example code below demonstrates how to use the VFEObject.dll COM object.
- *    It creates a VFEMap object, registers it with the COM runtime, and then
- *    changes the romname and romstatus properties every 4 seconds.
- * 
- *    This code is designed to be used with the arcadeVFE test listener (VFEListener.exe),
- *    which will connect to the COM object and verbally annunciate the values of 
- *    romname and romstatus as they change.
+ *    Example of using VFEObject.dll: load it and call VFEUpdateRomStatus.
+ *    The DLL handles all COM initialization and registration.
+ *
+ *    Run it with the arcadeVFE test listener (VFEListener.ahk2), which
+ *    announces romname and romstatus as they change. This program changes
+ *    them every 4 seconds.
  */
 #include <cstdio>
 #include "VFEObject.h"
-#include "VFEMap.h"
-#include "ComSafeWait.h"
-
-typedef HRESULT (__stdcall *RegisterFn)(IDispatch*);
-typedef HRESULT (__stdcall *UnregisterFn)(void);
+#include "VFEClient.h"
 
 int main()
 {
-     // Note that CoInitializeEx must be called on the same thread that calls RegisterActiveObject.
-     // The COM apartment model is single-threaded, so the COM runtime will not allow
-	 // other threads to call into the registered object. If your application has already initialized COM
-     // or WinRT, you can skip this initialization along with the failure check. Otherwise, call it before
-     // RegisterVFEObject. If you need to call this from another thread, you must call CoInitializeEx on
-     // that thread first, and then call RegisterVFEObject from that thread.
-    HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-    if (FAILED(hr)) return 1;
+	// Loads the DLL, and then loads its functions into a VFEClient struct defined in VFEClient.h.
+	// This struct is a convenience wrapper around GetProcAddress. It is not strictly necessary, 
+    // but it makes the code cleaner.
+	// Call vfe.UpdateRomStatus instead of VFEUpdateRomStatus.
+    // Call vfe.Shutdown instead of VFEShutdown.
+    VFEClient vfe;
+    if (!vfe.LoadFunctions()) {
+        printf("Could not load VFEObject.dll or its functions\n");
+        return 1;
+    }
 
     int exitCode = 1;
-    HMODULE dll = LoadLibraryW(L"VFEObject.dll");
-    if (dll) {
-        auto reg   = reinterpret_cast<RegisterFn>(GetProcAddress(dll, "RegisterVFEObject"));
-        auto unreg = reinterpret_cast<UnregisterFn>(GetProcAddress(dll, "UnregisterVFEObject"));
-        if (reg && unreg) {
-            VFEMap* map = VFEMap::Create(L"", RomStatuses::UNKNOWN);
-            hr = reg(map);
-            
-            if (SUCCEEDED(hr)) {
-                const struct { const wchar_t* name; long status; } steps[] = {
-                    { L"galaga",   RomStatuses::ON  },
-                    { L"galaga",   RomStatuses::OFF },
-                    { L"defender", RomStatuses::ON  },
-                    { L"defender", RomStatuses::OFF },
-                };
+    if (vfe.UpdateRomStatus && vfe.Shutdown) {
 
-                bool running = true;
-                for (const auto& step : steps) {
-                    running = ComSafeWait(4000);  
-                    if (!running) break;
+        // This mandatory initialization call sets romname to empty, romstatus
+        // to UNKNOWN (-1) and also registers the object so it can be seen by arcadeVFE
+        // (or the test listener, VFEListener.ahk2).
+        HRESULT hr = vfe.UpdateRomStatus(L"", RomStatuses::UNKNOWN);
 
-                    //Set VFEMap to various test values separated by 4 second pauses.
-                    map->UpdateRomStatus(step.name, step.status);
-                }
+		// Specify a list of unit tests as romname and romstatus pairs. 
+        const struct { const wchar_t* romname; long romstatus; } steps[] = {
+            { L"galaga",   RomStatuses::ON  },
+            { L"galaga",   RomStatuses::OFF },
+            { L"defender", RomStatuses::ON  },
+            { L"defender", RomStatuses::OFF },
+        };
 
-				//Wait here for user to click OK in the message box before unregistering and exiting.
-                if (running) {
-                    MessageBoxW(nullptr, L"Click OK to unregister and exit.",
-                                L"VFEObject example", MB_OK);
-                }
-                unreg();
-                exitCode = 0;
-            } else {
-                printf("RegisterVFEObject failed: 0x%08lX\n", (unsigned long)hr);
-            }
-            map->Release();
+        // Run the tests to simulate the application starting and stopping games.
+        for (const auto& step : steps) {
+            if (FAILED(hr)) break;
+			Sleep(4000); // wait 4 seconds between each change
+
+			// This is the key function of the DLL: it updates the romname and romstatus values
+			// and makes them visible to arcadeVFE (or the test listener, VFEListener.ahk2).
+			// It should be called by the application whenever a game is started or stopped.
+            hr = vfe.UpdateRomStatus(step.romname, step.romstatus);
         }
-        FreeLibrary(dll);
+
+		// We're done with the tests. So wait for user input before unregistering and exiting.
+        if (SUCCEEDED(hr)) {
+            MessageBoxW(nullptr, L"Click OK to unregister and exit.",
+                        L"VFEObject example", MB_OK);
+            exitCode = 0;
+        } else {
+            printf("VFEUpdateRomStatus failed: 0x%08lX\n", (unsigned long)hr);
+        }
+
+		// Unregister the object and stop the DLL's thread. Safe to call from any thread.
+        vfe.Shutdown();
     } else {
-        printf("Could not load VFEObject.dll (error %lu)\n", GetLastError());
+        printf("VFEObject.dll is missing an expected function\n");
     }
-    CoUninitialize();
+
     return exitCode;
 }

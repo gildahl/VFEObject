@@ -1,11 +1,15 @@
 // VFEObject.h - public interface of VFEObject.dll
+//
+// The DLL does all COM work on its own thread. The caller does not need to
+// initialize COM, register anything, or pump messages.
 #pragma once
 #include <windows.h>
-#include <oleauto.h>
 
-// {28D546AC-BF06-4375-9A59-27C25E009C68}
-static const CLSID CLSID_VFEObject =
-    { 0x28d546ac, 0xbf06, 0x4375, { 0x9a, 0x59, 0x27, 0xc2, 0x5e, 0x00, 0x9c, 0x68 } };
+namespace RomStatuses {
+    static constexpr long UNKNOWN = -1;
+    static constexpr long OFF = 0;
+    static constexpr long ON = 1;
+}
 
 #ifdef VFEOBJECT_EXPORTS
   #define VFEAPI extern "C" __declspec(dllexport) HRESULT __stdcall
@@ -13,8 +17,13 @@ static const CLSID CLSID_VFEObject =
   #define VFEAPI extern "C" __declspec(dllimport) HRESULT __stdcall
 #endif
 
-// Registers an AHK v2 compatible Map (keys "romname": string, "romstatus": integer)
-// as the active COM object for CLSID_VFEObject. Call CoInitialize first.
-// The object stays registered until UnregisterVFEObject (same thread) or process exit.
-VFEAPI RegisterVFEObject(IDispatch* map);
-VFEAPI UnregisterVFEObject(void);
+// Publishes the values. The first call creates and registers the COM object
+// {28D546AC-BF06-4375-9A59-27C25E009C68}; later calls update it.
+// A null romname is treated as "". Safe to call from any thread, but not
+// from DllMain.
+VFEAPI VFEUpdateRomStatus(const wchar_t* romname, long romstatus);
+
+// Optional, recommended before exit: unregisters the object and stops the
+// DLL's thread. Returns S_FALSE if nothing was registered. A later call to
+// VFEUpdateRomStatus registers again. Do not call from DllMain.
+VFEAPI VFEShutdown(void);

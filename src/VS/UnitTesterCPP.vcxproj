@@ -56,8 +56,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="UnitTesterCPP.cpp" />
+    <ClInclude Include="VFEClient.h" />
     <ClInclude Include="VFEObject.h" />
-    <ClInclude Include="VFEMap.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

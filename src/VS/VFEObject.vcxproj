@@ -56,6 +56,7 @@
   <ItemGroup>
     <ClCompile Include="VFEObject.cpp" />
     <ClInclude Include="VFEObject.h" />
+    <ClInclude Include="VFEMap.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="VFEObject.rc" />

@@ -8,12 +8,6 @@
 #include <oleauto.h>
 #include <string>
 
-namespace RomStatuses {
-    static constexpr int UNKNOWN = -1;
-    static constexpr int OFF = 0;
-    static constexpr int ON = 1;
-}
-
 class VFEMap final : public IDispatch
 {
 public:
