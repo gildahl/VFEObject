@@ -33,8 +33,9 @@ TO UPDATE, CALL:
 WHERE:
 * `romname` is the name of the game rom whose status is being reported (such as "_galaga_"), and
 * `romstatus` is the new status of a game identified by `romname`. This status should be updated anytime a game is started or stopped. It may have one of the following integer values:
-  * `0` : **OFF** - set when a game identified by `romname` has been turned off.
+
   * `1` : **ON** - set when a game identified by `romname` has been turned on.
+  * `0` : **OFF** - set when a game identified by `romname` has been turned off.
   * `-1` : **UNKNOWN** - only used at initialization.
 
 >[!NOTE]
