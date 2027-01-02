@@ -6,6 +6,7 @@
 
 namespace {
 // {28D546AC-BF06-4375-9A59-27C25E009C68}
+// This is the CLSID of the COM object that is registered in the Running Object Table.
 const CLSID CLSID_VFEObject =
     { 0x28d546ac, 0xbf06, 0x4375, { 0x9a, 0x59, 0x27, 0xc2, 0x5e, 0x00, 0x9c, 0x68 } };
 
@@ -35,7 +36,7 @@ DWORD WINAPI ComThread(void* param)
         hr = RegisterActiveObject(map, CLSID_VFEObject, ACTIVEOBJECT_STRONG, &cookie);
 
     s->hr = hr;
-    SetEvent(s->ready);            // s is invalid after this line
+    SetEvent(s->ready);  // s is invalid after this line
 
     if (SUCCEEDED(hr)) {
         // Calls from other processes arrive as window messages.
@@ -48,7 +49,7 @@ DWORD WINAPI ComThread(void* param)
             }
         }
         RevokeActiveObject(cookie, nullptr);
-        //CoDisconnectObject(map, 0);    // clients get an error from now on
+        std::ignore = CoDisconnectObject(map, 0);    // clients get an error from now on
     }
     if (SUCCEEDED(init)) CoUninitialize();
     return 0;
@@ -65,6 +66,7 @@ HRESULT Start(const wchar_t* romname, long romstatus)
                             reinterpret_cast<LPCWSTR>(&ComThread), &self))
         return HRESULT_FROM_WIN32(GetLastError());
 
+	// Create the shared map COM object and start the thread that owns it.
     VFEMap* map = VFEMap::Create(romname, romstatus);
     Startup s = { map, CreateEventW(nullptr, TRUE, FALSE, nullptr),
                   CreateEventW(nullptr, TRUE, FALSE, nullptr), E_FAIL };
@@ -97,6 +99,8 @@ HRESULT Start(const wchar_t* romname, long romstatus)
 }
 }
 
+// This is the main function of this library.
+// Updates the values and registers the COM object if needed. 
 VFEAPI VFEUpdateRomStatus(const wchar_t* romname, long romstatus)
 {
     HRESULT hr = S_OK;
@@ -111,6 +115,8 @@ VFEAPI VFEUpdateRomStatus(const wchar_t* romname, long romstatus)
     return hr;
 }
 
+// Unregisters the COM object and stops the thread.
+// Safe to call from any thread.
 VFEAPI VFEShutdown(void)
 {
     AcquireSRWLockExclusive(&g_lock);

@@ -16,7 +16,7 @@ BEGIN
             VALUE "FileDescription",  "VFE COM object registration library"
             VALUE "FileVersion",      "1.0.0.0"
             VALUE "InternalName",     "VFEObject"
-            VALUE "LegalCopyright",   "Copyright (C) 2026 David G. Dahlstrom"
+            VALUE "LegalCopyright",   "Copyright (C) 2027 David G. Dahlstrom"
             VALUE "OriginalFilename", "VFEObject.dll"
             VALUE "ProductName",      "VFEObject"
             VALUE "ProductVersion",   "1.0.0.0"
