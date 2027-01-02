@@ -7,7 +7,7 @@ This project implements a small COM object in a dll that can be used to share ga
 
 TLDR
 ====
-More detail is provided below, but you may only need to do the following to figure out how to integrate this into your application:
+More detail is provided below, but you may only need to do the following to understand how to integrate this into your application:
 1. Download the [release package](https://github.com/gildahl/VFEObject/releases) and unzip all files to the same folder. It doesn't matter where.
 2. Run `VFEListener.exe` (it runs in the tray). You should hear it say, "_Sender object not active. Waiting_".
 3. Run `UnitTesterCPP.exe`. If you hear hear it talking through a few tests, the listener is working. Wait for the tests to complete, then click on the Ok button to close. Your test environment is now prepared.
